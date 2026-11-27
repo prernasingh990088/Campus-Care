@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hinglish Complaint Router | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div>
+            <h1>Hinglish Complaint Router</h1>
+            <p>Admin Control Panel</p>
+        </div>
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="welcome">
+            <div>
+                <h2>Complaint Management</h2>
+                <p>Monitor complaints and manage their progress.</p>
+            </div>
+
+            <button id="refresh-btn">Refresh Data</button>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Complaints</p>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="stat-card pending">
+                <p>Pending</p>
+                <h2 id="pending-count">0</h2>
+            </div>
+
+            <div class="stat-card progress">
+                <p>In Progress</p>
+                <h2 id="progress-count">0</h2>
+            </div>
+
+            <div class="stat-card resolved">
+                <p>Resolved</p>
+                <h2 id="resolved-count">0</h2>
+            </div>
+
+            <div class="stat-card review">
+                <p>Human Review</p>
+                <h2 id="review-count">0</h2>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Department-wise Complaints</h2>
+
+            <div id="department-list" class="department-list">
+                Loading departments...
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="table-heading">
+                <div>
+                    <h2>All Complaints</h2>
+                    <p>View and update complaint status.</p>
+                </div>
+
+                <span id="complaint-total">0 records</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Complaint</th>
+                            <th>Department</th>
+                            <th>Urgency</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <div class="filter-bar">
+
+                        <input type="text" id="search-input" placeholder="Search ticket ID or complaint...">
+
+                        <select id="department-filter">
+                            <option value="">All Departments</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Wi-Fi">Wi-Fi</option>
+                            <option value="Mess">Mess</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <select id="urgency-filter">
+                            <option value="">All Urgencies</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+
+                        <select id="status-filter">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Human Review">Human Review</option>
+                        </select>
+
+                        <button id="clear-filters">Clear Filters</button>
+
+                    </div>
+
+
+                    <tbody id="complaints-table">
+                        <tr>
+                            <td colspan="7">Loading complaints...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <p id="admin-message" class="admin-message" role="status"></p>
+
+    </main>
+
+</body>
+
+</html>

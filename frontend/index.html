@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCare | Smart Campus Support</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">CC</div>
+
+            <div class="brand-text">
+                <h2>CampusCare</h2>
+                <small>Smart Campus Support</small>
+            </div>
+        </div>
+
+        <nav class="nav-actions">
+            <span class="live">
+                <span class="live-dot"></span>
+                System Operational
+            </span>
+
+            <a href="/admin" class="admin-link">
+                Admin Dashboard <span>↗</span>
+            </a>
+        </nav>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+
+                <span class="hero-badge">
+                    ✦ SMART CAMPUS COMPLAINT SYSTEM
+                </span>
+
+                <h1>
+                    Your Campus.<br>
+                    <span>Your Voice.</span>
+                    <br>
+                    <span class="hero-highlight">
+                        One Smart Solution.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Raise your campus concerns in your own language.
+                    Our intelligent system understands your complaint
+                    and routes it to the right department automatically.
+                </p>
+
+                <!-- <div class="hero-pills">
+                    <span>🇮🇳 Hinglish</span>
+                    <span>English</span>
+                    <span>Punjabi</span>
+                </div> -->
+
+                <div class="hero-pills">
+                    <!-- <button type="button" class="language-btn active" data-language="hinglish">
+                        🇮🇳 Hinglish
+                    </button> -->
+                    <button type="button" class="language-btn active" data-language="en">
+                        English
+                    </button>
+
+                    <button type="button" class="language-btn" data-language="hi">
+                        हिंदी
+                    </button>
+
+                    <button type="button" class="language-btn" data-language="hinglish">
+                        Hinglish
+                    </button>
+                </div>
+
+                <div class="hero-points">
+                    <div class="hero-point">
+                        <span class="point-icon">⚡</span>
+                        <div>
+                            <strong>Instant Processing</strong>
+                            <small>Quick complaint analysis</small>
+                        </div>
+                    </div>
+
+                    <div class="hero-point">
+                        <span class="point-icon">🎯</span>
+                        <div>
+                            <strong>Smart Routing</strong>
+                            <small>Right department, automatically</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+
+                    <div class="visual-top">
+                        <div class="visual-icon">✦</div>
+
+                        <div>
+                            <strong>AI Complaint Analysis</strong>
+                            <small>CampusCare Intelligence</small>
+                        </div>
+
+                        <span class="visual-status">LIVE</span>
+                    </div>
+
+                    <div class="visual-message">
+                        <small>EXAMPLE COMPLAINT</small>
+
+                        <p>
+                            "Bhai hostel ke washroom ka tap leak ho raha hai..."
+                        </p>
+                    </div>
+
+                    <div class="visual-line"></div>
+
+                    <div class="visual-result">
+                        <div class="visual-result-item">
+                            <span class="visual-result-icon">🔧</span>
+                            <div>
+                                <small>Department</small>
+                                <strong>Plumbing</strong>
+                            </div>
+                        </div>
+
+                        <div class="visual-result-item">
+                            <span class="visual-result-icon">📍</span>
+                            <div>
+                                <small>Location</small>
+                                <strong>Hostel Block A</strong>
+                            </div>
+                        </div>
+
+                        <div class="visual-result-item">
+                            <span class="visual-result-icon">⚡</span>
+                            <div>
+                                <small>Priority</small>
+                                <strong class="priority-high">High</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span>✓ Complaint analysed</span>
+                        <span>✓ Department identified</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-card floating-card-top">
+                    <span>✦</span> Smart Routing
+                </div>
+
+                <div class="floating-card floating-card-bottom">
+                    <span>✓</span> Easy Complaint Tracking
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- COMPLAINT FORM -->
+        <section class="complaint-section" id="submit-complaint">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">GET STARTED</span>
+                    <h2>Raise a Complaint</h2>
+                    <p>Tell us what's wrong. We'll take it from here.</p>
+                </div>
+
+                <span class="tag">
+                    ✦ SMART ROUTING
+                </span>
+            </div>
+
+            <div class="complaint-layout">
+
+                <div class="panel complaint-panel">
+
+                    <form id="complaint-form">
+
+                        <label for="complaint">
+                            Describe your problem
+                        </label>
+
+                        <textarea id="complaint" maxlength="2000" required
+                            placeholder="Example: Bhai block A ke 4th floor washroom ka tap 3 din se leak kar raha hai..."></textarea>
+
+                        <div class="form-foot">
+                            <small>
+                                Supports Hinglish, English & Punjabi
+                            </small>
+
+                            <span id="char-count">0 / 2000</span>
+                        </div>
+
+                        <button type="submit" id="submit-btn">
+                            Analyse & Create Ticket
+                            <span>→</span>
+                        </button>
+
+                        <p class="form-note">
+                            🔒 Your complaint will be processed by CampusCare.
+                        </p>
+
+                    </form>
+
+                    <div id="error" class="error" role="alert"></div>
+
+                </div>
+
+
+                <!-- FEATURES -->
+                <aside class="benefits-panel">
+
+                    <h3>How it works</h3>
+
+                    <p class="benefits-description">
+                        Three simple steps to get your issue to the right team.
+                    </p>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon blue">✍</div>
+
+                        <div>
+                            <strong>1. Describe</strong>
+                            <p>Explain your issue in your own words.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon purple">✦</div>
+
+                        <div>
+                            <strong>2. Smart Analysis</strong>
+                            <p>AI identifies department, location and urgency.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon green">✓</div>
+
+                        <div>
+                            <strong>3. Get Your Ticket</strong>
+                            <p>Receive a ticket ID to track your complaint.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefits-footer">
+                        <span>💡</span>
+                        <p>
+                            Be specific about your block, floor or room
+                            for better complaint routing.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+
+        <!-- RESULT -->
+        <section id="result" class="panel result hidden" aria-live="polite">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">SUCCESSFULLY SUBMITTED</span>
+                    <h2>Complaint Analysis</h2>
+                </div>
+
+                <span id="status" class="status"></span>
+
+            </div>
+
+            <div class="ticket-success-heading">
+                <span class="success-icon">✓</span>
+
+                <div>
+                    <h3>Your ticket is created!</h3>
+                    <p>Your complaint has been processed successfully.</p>
+                </div>
+            </div>
+
+            <div class="ticket-id" id="ticket-id"></div>
+
+            <div class="result-grid">
+
+                <div>
+                    <small>Department</small>
+                    <strong id="department"></strong>
+                </div>
+
+                <div>
+                    <small>Urgency</small>
+                    <strong id="urgency"></strong>
+                </div>
+
+                <div>
+                    <small>Confidence</small>
+                    <strong id="confidence"></strong>
+                </div>
+
+                <div>
+                    <small>Processing Time</small>
+                    <strong id="latency"></strong>
+                </div>
+
+            </div>
+
+            <div class="location-box">
+                <strong>📍 Extracted Location</strong>
+                <p id="location"></p>
+            </div>
+
+            <p id="review-note" class="note"></p>
+
+        </section>
+
+
+        <!-- COMPLAINT TRACKING & NOTIFICATIONS -->
+        <section class="tracking-section" id="track-complaint">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TRACK YOUR REQUEST</span>
+                    <h2>Complaint Status & Notifications</h2>
+                    <p>Enter your Ticket ID to check the latest update.</p>
+                </div>
+            </div>
+
+            <div class="panel tracking-panel">
+
+                <form id="tracking-form">
+                    <label for="tracking-ticket">
+                        Enter your Ticket ID
+                    </label>
+
+                    <div class="tracking-search">
+                        <input type="text" id="tracking-ticket" placeholder="Example: CC-123456" required>
+
+                        <button type="submit" id="tracking-btn">
+                            Check Status
+                        </button>
+                    </div>
+                </form>
+
+                <div id="tracking-message" role="status"></div>
+
+                <div id="tracking-result" class="hidden">
+
+                    <div class="tracking-summary">
+                        <div>
+                            <small>Ticket ID</small>
+                            <strong id="tracking-id"></strong>
+                        </div>
+
+                        <div>
+                            <small>Department</small>
+                            <strong id="tracking-department"></strong>
+                        </div>
+
+                        <div>
+                            <small>Current Status</small>
+                            <strong id="tracking-status"></strong>
+                        </div>
+                    </div>
+
+                    <div class="tracking-details">
+                        <h3>Status History</h3>
+                        <div id="tracking-history"></div>
+                    </div>
+
+                    <div class="tracking-details">
+                        <h3>Notifications</h3>
+                        <div id="tracking-notifications"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="stats-section">
+
+            <div class="section-heading dashboard-heading">
+
+                <div>
+                    <span class="section-label">CAMPUSCARE OVERVIEW</span>
+                    <h2>Live Dashboard</h2>
+                    <p>Monitor complaint activity at a glance.</p>
+                </div>
+
+                <button id="refresh" class="refresh" type="button">
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tickets</span>
+                        <span class="stat-icon blue">📋</span>
+                    </div>
+
+                    <strong id="total">0</strong>
+                    <small>All submitted complaints</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Human Review</span>
+                        <span class="stat-icon orange">👀</span>
+                    </div>
+
+                    <strong id="review">0</strong>
+                    <small>Need additional attention</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Latency</span>
+                        <span class="stat-icon purple">⚡</span>
+                    </div>
+
+                    <strong id="avg-latency">0 ms</strong>
+                    <small>Average processing time</small>
+                </div>
+
+            </div>
+
+
+            <!-- RECENT COMPLAINTS -->
+            <div class="panel table-panel">
+
+                <div class="table-heading">
+                    <div>
+                        <h3>Recent Complaints</h3>
+                        <p>Latest tickets submitted to CampusCare</p>
+                    </div>
+
+                    <span class="table-live">
+                        <span class="live-dot"></span>
+                        Live Data
+                    </span>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Department</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tickets">
+                            <tr>
+                                <td colspan="4">
+                                    No complaints yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="footer-brand">
+                <div class="brand-icon small-brand">CC</div>
+
+                <div>
+                    <strong>CampusCare</strong>
+                    <small>Smart Campus Complaint Router</small>
+                </div>
+            </div>
+
+            <p>
+                Built to make campus support smarter, faster and simpler.
+            </p>
+
+            <span class="footer-copy">
+                © CampusCare | Hackathon Project
+            </span>
+
+        </footer>
+
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+
+</body>
+
+</html>
